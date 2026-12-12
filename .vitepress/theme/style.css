@@ -71,6 +71,34 @@
 }
 
 /**
+ * Archive banner
+ *
+ * Served fallback for the banner height that is measured and refined on the
+ * client (`ArchiveBanner.vue`). Keeps the navbar and content below the banner
+ * during the initial render.
+ * -------------------------------------------------------------------------- */
+
+:root {
+    --vp-layout-top-height: 38px;
+}
+
+@media (max-width: 794px) {
+    :root {
+        --vp-layout-top-height: 50px;
+    }
+}
+
+@media (max-width: 420px) {
+    :root {
+        --vp-layout-top-height: 66px;
+    }
+}
+
+html.dark .archive-banner {
+    background-color: var(--vp-c-brand-3);
+}
+
+/**
  * Component: Button
  * -------------------------------------------------------------------------- */
 

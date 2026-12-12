@@ -6,6 +6,7 @@ import DefaultTheme from "vitepress/theme";
 import { useData } from "vitepress";
 import { createMermaidRenderer } from "vitepress-mermaid-renderer";
 import AiDisclosure from "./components/AiDisclosure.vue";
+import ArchiveBanner from "./components/ArchiveBanner.vue";
 import Sources from "./components/Sources.vue";
 
 export default {
@@ -31,6 +32,8 @@ export default {
         );
 
         return h(DefaultTheme.Layout, null, {
+            // Always-visible notice above the navbar, on every page
+            "layout-top": () => h(ArchiveBanner),
             // Inject article disclosure and sources into doc-footer-before slot
             "doc-footer-before": () => [h(AiDisclosure), h(Sources)],
         });
